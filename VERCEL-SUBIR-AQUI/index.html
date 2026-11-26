@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14161A">
+<title>Alejandro Sibaja Labrador — Candidatura · Fabricación y venta de ambientadores</title>
+<meta name="description" content="Candidatura de Alejandro Sibaja Labrador al puesto en empresa de fabricación y venta de ambientadores. Desarrollo web, tienda online, catálogo, SEO y soporte técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400;1,500&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EC;
+    --surface: #FFFFFF;
+    --surface-2: #ECE8E0;
+    --ink: #14161A;
+    --ink-2: #1C1F25;
+    --muted: #6B6F76;
+    --faint: #9A9EA5;
+    --accent: #B85C38;
+    --accent-2: #E7B98D;
+    --line: rgba(20,22,26,.10);
+    --line-strong: rgba(20,22,26,.20);
+    --dark: #111317;
+    --dark-2: #1A1D22;
+    --dark-line: rgba(244,241,236,.13);
+    --sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+    --serif: "Fraunces", Georgia, serif;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--body);
+    font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+  .wrap { width: min(1240px, 100%); margin-inline: auto; padding-inline: 40px; }
+
+  /* ── Grano ── */
+  .grain {
+    position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: .04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── Progreso ── */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 1000;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width .08s linear;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 900;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 40px; transition: padding .5s var(--ease), background .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  nav.scrolled {
+    padding: 12px 40px; background: rgba(244,241,236,.85);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .logo {
+    font-family: var(--sans); font-weight: 800; font-size: 22px; letter-spacing: -.04em;
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+  }
+  .logo .mark {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--ink); color: var(--bg); font-size: 12px; letter-spacing: -.02em;
+    transition: transform .5s var(--ease), background .4s;
+  }
+  .logo:hover .mark { transform: rotate(-8deg) scale(1.06); background: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 30px; }
+  .nav-links a {
+    font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em;
+    color: var(--muted); position: relative; padding: 6px 0; transition: color .3s;
+  }
+  .nav-links a::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 1.5px; width: 0;
+    background: var(--accent); transition: width .45s var(--ease);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+    background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px;
+    transition: transform .4s var(--ease), background .4s;
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-2px); }
+  .nav-cta .ar { transition: transform .4s var(--ease); }
+  .nav-cta:hover .ar { transform: translate(2px,-2px); }
+
+  /* ── Hero ── */
+  .hero { padding: 168px 0 0; position: relative; overflow: hidden; }
+  .hero-glow {
+    position: absolute; right: -12%; top: 6%; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,92,56,.20), rgba(184,92,56,.04) 48%, transparent 68%);
+    filter: blur(12px); pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px;
+    font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--accent);
+  }
+  .eyebrow::before { content: ""; width: 40px; height: 1px; background: var(--accent); }
+  h1 {
+    font-family: var(--sans); font-weight: 800; letter-spacing: -.055em;
+    font-size: clamp(52px, 7.6vw, 108px); line-height: .97;
+  }
+  h1 .l2 { display: block; }
+  h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -.035em; }
+  .hero-lead {
+    margin-top: 30px; max-width: 560px; font-size: 18px; color: var(--muted); line-height: 1.75;
+  }
+  .hero-lead strong { color: var(--ink); font-weight: 600; }
+  .hero-buttons { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 11px; border-radius: 999px;
+    padding: 16px 26px; font-size: 13px; font-weight: 700; letter-spacing: .04em;
+    border: 1px solid var(--ink); background: var(--ink); color: #fff;
+    transition: all .45s var(--ease);
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-3px); }
+  .btn .ar { transition: transform .45s var(--ease); }
+  .btn:hover .ar { transform: translate(3px,-3px); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+  .btn.ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .hero-card {
+    background: var(--dark); color: #F4F1EC; border-radius: 26px; padding: 30px;
+    min-height: 360px; display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden; box-shadow: 0 24px 70px rgba(20,22,26,.16);
+  }
+  .hero-card::before {
+    content: ""; position: absolute; inset: auto -30% -55% -30%; height: 280px;
+    background: radial-gradient(ellipse at center, rgba(184,92,56,.35), transparent 65%);
+  }
+  .hero-card .hc-top { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
+  .hero-card .hc-tag {
+    font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(244,241,236,.55);
+  }
+  .hero-card .hc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px rgba(184,92,56,.16); }
+  .hero-card .monogram {
+    font-family: var(--sans); font-weight: 800; font-size: 116px; line-height: .8;
+    letter-spacing: -.08em; position: relative; margin-top: 10px;
+    background: linear-gradient(135deg, #F4F1EC 20%, #C7B7A4 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-card .hc-bottom { position: relative; }
+  .hero-card .hc-line {
+    font-family: var(--mono); font-size: 11px; color: rgba(244,241,236,.6);
+    display: flex; justify-content: space-between; border-top: 1px solid var(--dark-line); padding-top: 14px;
+  }
+  .hero-card .hc-line span:last-child { color: var(--accent-2); }
+
+  /* ── Stats ── */
+  .stats {
+    margin-top: 84px; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+  }
+  .stat { padding: 30px 34px 30px 0; display: flex; align-items: center; gap: 22px; }
+  .stat + .stat { border-left: 1px solid var(--line-strong); padding-left: 34px; }
+  .stat .num {
+    font-family: var(--sans); font-weight: 800; font-size: 52px; line-height: 1; letter-spacing: -.06em;
+    min-width: 92px;
+  }
+  .stat .num small { font-size: .38em; letter-spacing: -.02em; vertical-align: super; color: var(--accent); }
+  .stat .lbl { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--muted); line-height: 1.5; }
+
+  /* ── Marquee ── */
+  .marquee { margin-top: 96px; background: var(--ink); overflow: hidden; padding: 18px 0; }
+  .marquee .track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee .set { display: flex; align-items: center; white-space: nowrap; }
+  .marquee .set b {
+    font-family: var(--sans); font-size: 18px; font-weight: 600; letter-spacing: .02em;
+    color: rgba(244,241,236,.88); padding: 0 24px;
+  }
+  .marquee .set i { color: var(--accent); font-style: normal; font-size: 13px; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ── Cinta de candidatura (se desplaza a la DERECHA) ── */
+  .cand-ticker {
+    position: relative; z-index: 3; overflow: hidden; background: var(--ink);
+    border-bottom: 1px solid rgba(231,185,141,.28); padding: 11px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+  .cand-ticker .track { display: flex; width: max-content; animation: candRight 28s linear infinite; }
+  .cand-ticker:hover .track { animation-play-state: paused; }
+  .cand-ticker .set { display: flex; align-items: center; white-space: nowrap; }
+  .cand-ticker .set span {
+    font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--accent-2); padding: 0 22px;
+  }
+  .cand-ticker .set i { font-style: normal; color: var(--accent); font-size: 11px; }
+  @keyframes candRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+  /* ── Movimiento y profundidad en el hero ── */
+  .eyebrow-move { display: inline-block; animation: eyebrowRight 5.5s ease-in-out infinite alternate; }
+  @keyframes eyebrowRight { to { transform: translateX(12px); } }
+  .hero-glow { animation: glowFloat 13s ease-in-out infinite alternate; }
+  .hero-glow-2 {
+    position: absolute; left: -16%; top: 24%; width: 560px; height: 560px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(231,185,141,.20), transparent 68%);
+    filter: blur(16px); pointer-events: none; animation: glowFloat2 17s ease-in-out infinite alternate;
+  }
+  @keyframes glowFloat { to { transform: translate(-34px, 26px) scale(1.12); } }
+  @keyframes glowFloat2 { to { transform: translate(46px, -34px) scale(1.14); } }
+  .hero-card { --mx: 50%; --my: 40%; }
+  .hero-card > * { position: relative; z-index: 1; }
+  .hero-card::after {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(231,185,141,.18), transparent 62%);
+    opacity: 0; transition: opacity .5s var(--ease);
+  }
+  .hero-card:hover::after { opacity: 1; }
+  .hero-card .hc-dot { animation: dotPulse 2.4s ease-in-out infinite; }
+  @keyframes dotPulse {
+    0%,100% { box-shadow: 0 0 0 6px rgba(184,92,56,.16); }
+    50% { box-shadow: 0 0 0 13px rgba(184,92,56,0); }
+  }
+  .hero-card .monogram { background-size: 220% 100%; animation: monoShine 9s ease-in-out infinite; }
+  @keyframes monoShine { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+  /* ── Secciones ── */
+  section { padding: 130px 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 54px; }
+  .sec-head .idx {
+    font-family: var(--sans); font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .04em;
+  }
+  .sec-head h2 {
+    font-family: var(--sans); font-size: clamp(30px, 4vw, 50px); font-weight: 800;
+    letter-spacing: -.045em; line-height: 1.05;
+  }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line-strong); transform: translateY(-6px); }
+  .sec-sub { color: var(--muted); max-width: 580px; margin: -28px 0 46px; font-size: 17px; }
+
+  /* ── Bento genérico ── */
+  .bento { display: grid; gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: 30px; transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .4s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(20,22,26,.08); border-color: var(--line-strong); }
+  .kicker {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  /* ── Sobre mí ── */
+  .about-grid { grid-template-columns: 1.5fr .75fr .75fr; }
+  .about-main { grid-column: span 1; }
+  .about-quote {
+    font-family: var(--sans); font-weight: 700; font-size: clamp(24px, 2.9vw, 38px);
+    line-height: 1.18; letter-spacing: -.04em;
+  }
+  .about-quote em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); }
+  .about-main p { margin-top: 20px; color: var(--muted); font-size: 15.5px; }
+  .about-main p strong { color: var(--ink); font-weight: 600; }
+  .mini h3 { font-family: var(--sans); font-size: 17px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 8px; }
+  .mini p { font-size: 14px; color: var(--muted); }
+  .mini .big {
+    font-family: var(--sans); font-size: 34px; font-weight: 800; letter-spacing: -.05em;
+    color: var(--accent); line-height: 1; margin-bottom: 14px;
+  }
+  .traits { margin-top: 16px; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+  .trait {
+    display: inline-flex; align-items: center; gap: 9px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px;
+    font-size: 13px; font-weight: 600;
+  }
+  .trait::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+  /* ── Experiencia destacada ── */
+  .feature {
+    background: var(--dark); color: #F4F1EC; border-radius: 26px; padding: 46px;
+    position: relative; overflow: hidden;
+  }
+  .feature::after {
+    content: ""; position: absolute; right: -10%; top: -60%; width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,92,56,.20), transparent 65%); pointer-events: none;
+  }
+  .feature-top { display: flex; justify-content: space-between; gap: 30px; align-items: flex-start; position: relative; }
+  .feature h3 {
+    font-family: var(--sans); font-size: clamp(28px, 3.4vw, 44px); font-weight: 800;
+    letter-spacing: -.045em; line-height: 1.1; max-width: 620px;
+  }
+  .feature .badge {
+    border: 1px solid var(--dark-line); border-radius: 999px; padding: 8px 16px;
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(244,241,236,.6);
+    white-space: nowrap;
+  }
+  .feature p { color: rgba(244,241,236,.65); max-width: 680px; margin-top: 20px; font-size: 15.5px; }
+  .feature-list {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 38px;
+    background: var(--dark-line); border: 1px solid var(--dark-line); border-radius: 14px; overflow: hidden;
+  }
+  .feature-list div { background: var(--dark-2); padding: 20px 22px; font-size: 14px; display: flex; align-items: center; gap: 12px; }
+  .feature-list div span { color: var(--accent-2); font-size: 15px; }
+
+  /* ── Proyectos ── */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: -20px 0 32px; }
+  .filter {
+    background: transparent; border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 9px 18px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer;
+    transition: all .35s var(--ease);
+  }
+  .filter:hover { border-color: var(--ink); color: var(--ink); }
+  .filter.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .projects-grid { grid-template-columns: repeat(3, 1fr); }
+  .project {
+    display: flex; flex-direction: column; min-height: 270px; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .project.wide { grid-column: span 2; }
+  .project .p-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .project .p-num {
+    font-family: var(--mono); font-size: 12px; color: var(--faint); font-weight: 600;
+  }
+  .project .p-arrow {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line-strong);
+    display: grid; place-items: center; transition: all .45s var(--ease);
+  }
+  .project .p-arrow svg { width: 17px; height: 17px; stroke: var(--ink); fill: none; stroke-width: 1.6; transition: stroke .4s; }
+  .project .p-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin-top: 28px;
+  }
+  .project h3 {
+    font-family: var(--sans); font-size: clamp(21px, 2.2vw, 30px); font-weight: 800;
+    letter-spacing: -.04em; line-height: 1.12; margin-top: 10px; transition: transform .5s var(--ease);
+  }
+  .project.wide h3 { font-size: clamp(26px, 3vw, 40px); }
+  .project p { color: var(--muted); font-size: 14px; margin-top: 12px; max-width: 46ch; }
+  .project .p-url {
+    margin-top: auto; padding-top: 22px; font-family: var(--mono); font-size: 11.5px;
+    color: var(--accent); word-break: break-all;
+  }
+  .project::before {
+    content: ""; position: absolute; inset: auto -30% -70% -30%; height: 200px;
+    background: radial-gradient(ellipse at center, rgba(184,92,56,.10), transparent 68%);
+    opacity: 0; transition: opacity .5s; pointer-events: none;
+  }
+  .project:hover { transform: translateY(-6px); border-color: rgba(184,92,56,.45); box-shadow: 0 22px 50px rgba(20,22,26,.09); }
+  .project:hover::before { opacity: 1; }
+  .project:hover h3 { transform: translateX(4px); }
+  .project:hover .p-arrow { background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
+  .project:hover .p-arrow svg { stroke: #fff; }
+  .project.hidden { display: none; }
+  .project.cta-card { background: var(--ink); border-color: var(--ink); color: #F4F1EC; justify-content: space-between; }
+  .project.cta-card .p-num, .project.cta-card .p-url { color: rgba(244,241,236,.5); }
+  .project.cta-card h3 { color: #F4F1EC; }
+  .project.cta-card p { color: rgba(244,241,236,.6); }
+  .project.cta-card .p-arrow { border-color: var(--dark-line); }
+  .project.cta-card .p-arrow svg { stroke: #F4F1EC; }
+  .project.cta-card:hover { background: var(--accent); border-color: var(--accent); }
+
+  /* ── Stack ── */
+  .stack-grid { grid-template-columns: repeat(6, 1fr); }
+  .stack-card { grid-column: span 2; display: flex; flex-direction: column; min-height: 210px; }
+  .stack-card:first-child { grid-column: span 3; }
+  .stack-card:nth-child(2) { grid-column: span 3; }
+  .stack-card:nth-child(5) { grid-column: span 2; }
+  .stack-icon {
+    width: 46px; height: 46px; border-radius: 13px; background: var(--surface-2);
+    display: grid; place-items: center; margin-bottom: 20px; transition: background .4s, transform .5s var(--ease);
+  }
+  .stack-icon svg { width: 21px; height: 21px; stroke: var(--ink); fill: none; stroke-width: 1.6; }
+  .stack-card:hover .stack-icon { background: var(--accent); transform: scale(1.08) rotate(-5deg); }
+  .stack-card:hover .stack-icon svg { stroke: #fff; }
+  .stack-card h3 { font-family: var(--sans); font-size: 19px; font-weight: 800; letter-spacing: -.03em; }
+  .stack-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+  .stack-tags span {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px;
+  }
+
+  /* ── Formación ── */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--line-strong); }
+  .tl {
+    position: relative; padding: 0 0 34px 22px; display: grid;
+    grid-template-columns: 180px 1fr auto; gap: 26px; align-items: baseline;
+  }
+  .tl:last-child { padding-bottom: 0; }
+  .tl::before {
+    content: ""; position: absolute; left: -29px; top: 9px; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--surface); border: 2px solid var(--accent);
+  }
+  .tl .year { font-family: var(--sans); font-weight: 800; font-size: 18px; color: var(--accent); letter-spacing: -.02em; }
+  .tl .title { font-family: var(--sans); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+  .tl .title span { display: block; font-family: var(--body); font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  .tl .tag {
+    font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--faint);
+    border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px; white-space: nowrap;
+  }
+
+  /* ── Contacto ── */
+  .contact { background: var(--dark); color: #F4F1EC; padding: 120px 0 0; position: relative; overflow: hidden; }
+  .contact::before {
+    content: ""; position: absolute; left: 50%; top: -35%; transform: translateX(-50%);
+    width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,92,56,.18), transparent 62%); pointer-events: none;
+  }
+  .contact .sec-head h2 { color: #F4F1EC; }
+  .contact .sec-head .rule { background: var(--dark-line); }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 60px; position: relative; }
+  .contact h3 {
+    font-family: var(--sans); font-size: clamp(42px, 7vw, 94px); font-weight: 800;
+    letter-spacing: -.06em; line-height: .95;
+  }
+  .contact h3 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent-2); }
+  .contact-lead { color: rgba(244,241,236,.65); margin-top: 24px; max-width: 480px; font-size: 16px; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .btn.light { background: #F4F1EC; color: var(--ink); border-color: #F4F1EC; }
+  .btn.light:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.outline { background: transparent; color: #F4F1EC; border-color: var(--dark-line); }
+  .btn.outline:hover { background: #F4F1EC; color: var(--ink); border-color: #F4F1EC; }
+  .contact-data { display: grid; gap: 1px; background: var(--dark-line); border: 1px solid var(--dark-line); border-radius: 18px; overflow: hidden; }
+  .contact-data div { background: var(--dark-2); padding: 22px 26px; }
+  .contact-data .k { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: rgba(244,241,236,.42); }
+  .contact-data .v { font-size: 16px; font-weight: 600; margin-top: 6px; }
+  .contact-data a:hover { color: var(--accent-2); }
+  footer {
+    border-top: 1px solid var(--dark-line); margin-top: 100px; padding: 28px 0;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    font-size: 12px; color: rgba(244,241,236,.45); position: relative;
+  }
+  footer .fbrand { font-family: var(--sans); font-weight: 700; color: rgba(244,241,236,.8); }
+
+  /* ── Reveal ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── Responsive ── */
+  @media (max-width: 1080px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-card { min-height: 280px; }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .about-main { grid-column: 1 / -1; }
+    .stack-grid { grid-template-columns: repeat(4, 1fr); }
+    .stack-card, .stack-card:first-child, .stack-card:nth-child(2) { grid-column: span 2; }
+    .stack-card:nth-child(5) { grid-column: span 2; }
+    .feature-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .wrap { padding-inline: 24px; }
+    nav { padding: 18px 24px; }
+    nav.scrolled { padding: 10px 24px; }
+    .nav-links { display: none; }
+    .stats { grid-template-columns: 1fr; }
+    .stat, .stat + .stat { border-left: 0; border-bottom: 1px solid var(--line-strong); padding: 22px 0; }
+    .stat:last-child { border-bottom: 0; }
+    .projects-grid { grid-template-columns: 1fr 1fr; }
+    .project.wide { grid-column: span 2; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    section { padding: 96px 0; }
+  }
+  @media (max-width: 620px) {
+    .nav-cta { padding: 10px 14px; font-size: 11px; }
+    .hero { padding-top: 130px; }
+    .hero-buttons .btn { width: 100%; justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project.wide { grid-column: span 1; }
+    .feature { padding: 28px 22px; }
+    .feature-top { flex-direction: column; }
+    .feature-list { grid-template-columns: 1fr; }
+    .tl { grid-template-columns: 1fr; gap: 6px; }
+    .tl .tag { justify-self: start; }
+    .stack-grid { grid-template-columns: 1fr 1fr; }
+    .stack-card, .stack-card:first-child, .stack-card:nth-child(2), .stack-card:nth-child(5) { grid-column: span 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="#inicio" class="logo" aria-label="Inicio"><span class="mark">AS</span>Alejandro Sibaja</a>
+  <div class="nav-links">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#aportacion">Aportación</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#stack">Stack</a>
+    <a href="#formacion">Formación</a>
+  </div>
+  <a href="#contacto" class="nav-cta">Hablemos <span class="ar">↗</span></a>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <header class="hero" id="inicio">
+    <div class="cand-ticker" aria-hidden="true">
+      <div class="track">
+        <div class="set">
+          <span>Candidatura · Fabricación y venta de ambientadores</span><i>✦</i>
+          <span>Desarrollo web · Tienda online · Catálogo · SEO</span><i>✦</i>
+          <span>2026 · Jerez de la Frontera · Cádiz</span><i>✦</i>
+          <span>Candidatura · Fabricación y venta de ambientadores</span><i>✦</i>
+          <span>Desarrollo web · Tienda online · Catálogo · SEO</span><i>✦</i>
+          <span>2026 · Jerez de la Frontera · Cádiz</span><i>✦</i>
+        </div>
+        <div class="set">
+          <span>Candidatura · Fabricación y venta de ambientadores</span><i>✦</i>
+          <span>Desarrollo web · Tienda online · Catálogo · SEO</span><i>✦</i>
+          <span>2026 · Jerez de la Frontera · Cádiz</span><i>✦</i>
+          <span>Candidatura · Fabricación y venta de ambientadores</span><i>✦</i>
+          <span>Desarrollo web · Tienda online · Catálogo · SEO</span><i>✦</i>
+          <span>2026 · Jerez de la Frontera · Cádiz</span><i>✦</i>
+        </div>
+      </div>
+    </div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow-2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow reveal"><span class="eyebrow-move">Candidatura · Fabricación y venta de ambientadores · 2026</span></div>
+          <h1 class="reveal">Alejandro<br><span class="l2"><em>Sibaja</em> Labrador</span></h1>
+          <p class="hero-lead reveal">
+            <strong>Técnico Superior en Desarrollo de Aplicaciones Web</strong> con base en sistemas y redes.
+            Diseño, desarrollo y despliegue de proyectos web reales: de la idea al producto online.
+            Perfil híbrido, resolutivo y con atención al detalle, preparado para aportar valor a una
+            empresa de fabricación y venta de ambientadores.
+          </p>
+          <div class="hero-buttons reveal">
+            <a href="#proyectos" class="btn">Ver mis proyectos <span class="ar">↗</span></a>
+            <a href="#contacto" class="btn ghost">Hablemos <span class="ar">↗</span></a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" aria-label="Ficha profesional">
+          <div class="hc-top">
+            <span class="hc-tag">Perfil técnico · Candidatura 2026</span>
+            <span class="hc-dot"></span>
+          </div>
+          <div class="monogram">AS.</div>
+          <div class="hc-bottom">
+            <div class="hc-line"><span>DAW + SISTEMAS</span><span>FULL-STACK</span></div>
+            <div class="hc-line" style="margin-top:8px"><span>JEREZ DE LA FRONTERA</span><span>CÁDIZ</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-count="7">0</div><div class="lbl">Proyectos online<br>publicados y accesibles</div></div>
+        <div class="stat"><div class="num" data-count="3">0</div><div class="lbl">Plataformas<br>de despliegue</div></div>
+        <div class="stat"><div class="num">Full<small>·</small>stack</div><div class="lbl">Front-end &amp; back-end<br>+ redes y sistemas</div></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="track">
+          <div class="set">
+            <b>HTML</b><i>✦</i><b>CSS</b><i>✦</i><b>JavaScript</b><i>✦</i><b>Python</b><i>✦</i><b>Flask</b><i>✦</i><b>Git</b><i>✦</i><b>Shopify</b><i>✦</i><b>Vercel</b><i>✦</i><b>Netlify</b><i>✦</i><b>Bases de datos</b><i>✦</i><b>Redes</b><i>✦</i>
+          </div>
+          <div class="set">
+            <b>HTML</b><i>✦</i><b>CSS</b><i>✦</i><b>JavaScript</b><i>✦</i><b>Python</b><i>✦</i><b>Flask</b><i>✦</i><b>Git</b><i>✦</i><b>Shopify</b><i>✦</i><b>Vercel</b><i>✦</i><b>Netlify</b><i>✦</i><b>Bases de datos</b><i>✦</i><b>Redes</b><i>✦</i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">01</span><h2>Sobre mí</h2><span class="rule"></span></div>
+
+      <div class="bento about-grid">
+        <div class="card about-main reveal">
+          <div class="kicker">Perfil</div>
+          <p class="about-quote">Responsable, resolutivo y con ganas de construir productos web que <em>funcionen</em> y se vean bien.</p>
+          <p>
+            Técnico Superior en Desarrollo de Aplicaciones Web con experiencia práctica en el diseño,
+            maquetación y despliegue de sitios y aplicaciones reales: desde la web completa de una
+            academia hasta tiendas online, paneles de gestión y portales de información. Combino la
+            base técnica de redes y sistemas con el desarrollo front-end y back-end, el control de
+            versiones con Git y una especial atención a la usabilidad. Mi formación está orientada al
+            sector digital: desarrollo web, bases de datos, diseño de interfaces, despliegue en la nube
+            y soporte de sistemas — ámbitos directamente aplicables a una empresa que fabrica y vende
+            ambientadores y necesita presencia online, tienda propia e informática interna.
+          </p>
+        </div>
+        <div class="card mini reveal">
+          <div class="kicker">Ubicación</div>
+          <div class="big">CÁDIZ</div>
+          <h3>Jerez de la Frontera</h3>
+          <p>Disponible para incorporación inmediata.</p>
+        </div>
+        <div class="card mini reveal">
+          <div class="kicker">Idiomas</div>
+          <div class="big">ES / EN</div>
+          <h3>Castellano e inglés</h3>
+          <p>Comunicación clara con clientes y equipos.</p>
+        </div>
+        <div class="trait reveal">Adaptabilidad</div>
+        <div class="trait reveal">Resolutivo</div>
+        <div class="trait reveal">Proactividad</div>
+        <div class="trait reveal">Responsable</div>
+        <div class="trait reveal">Liderazgo</div>
+        <div class="trait reveal">Creatividad</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA DESTACADA -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">02</span><h2>Experiencia destacada</h2><span class="rule"></span></div>
+      <div class="feature reveal">
+        <div class="feature-top">
+          <div>
+            <div class="kicker">Proyecto real · Web completa</div>
+            <h3>Desarrollo web de una academia</h3>
+          </div>
+          <span class="badge">De la idea al producto online</span>
+        </div>
+        <p>
+          Planificación, diseño, estructura, maquetación y adaptación a móviles y ordenadores de la
+          web completa, además de la gestión y actualización continua de sus contenidos, cuidando
+          la presentación visual, la usabilidad y el correcto funcionamiento del sitio.
+        </p>
+        <div class="feature-list">
+          <div><span>✓</span> Planificación y estructura</div>
+          <div><span>✓</span> Diseño y maquetación</div>
+          <div><span>✓</span> Adaptación a móviles y ordenadores</div>
+          <div><span>✓</span> Gestión y actualización de contenidos</div>
+          <div><span>✓</span> Presentación visual y usabilidad</div>
+          <div><span>✓</span> Correcto funcionamiento del sitio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ HARÍA EN LA EMPRESA -->
+  <section id="aportacion">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">03</span><h2>Qué haría en vuestra empresa</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal">Con los conocimientos que ya tengo, esto es lo que puedo aportar desde el primer día a un negocio de fabricación y venta de ambientadores.</p>
+
+      <div class="bento about-grid">
+        <div class="card reveal">
+          <div class="kicker">Presencia digital</div>
+          <h3 style="font-family:var(--sans);font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px">Web, tienda y catálogo</h3>
+          <p style="color:var(--muted);font-size:15px">
+            Desarrollar o rediseñar el sitio web con un diseño moderno, rápido y adaptado a móviles.
+            Crear o mejorar la tienda online —como la que ya monté en Shopify— con fichas de producto
+            atractivas, carrito, pago y envío. Y construir un catálogo digital con filtros por aroma,
+            familia, tamaño o uso, para que clientes y distribuidores encuentren en segundos el
+            ambientador que buscan.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="kicker">Gestión interna</div>
+          <h3 style="font-family:var(--sans);font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px">Panel de control</h3>
+          <p style="color:var(--muted);font-size:15px">
+            Un dashboard —del tipo del que ya he desarrollado— para controlar de un vistazo stock,
+            pedidos y facturación, con información clara para tomar decisiones.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="kicker">Crecimiento</div>
+          <h3 style="font-family:var(--sans);font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px">SEO y contenidos</h3>
+          <p style="color:var(--muted);font-size:15px">
+            Optimizar la web y las fichas para aparecer en Google cuando alguien busque
+            «ambientadores», «aromatizantes» o «perfumar habitación», y mantener una presencia
+            visual coherente en redes sociales.
+          </p>
+        </div>
+        <div class="card reveal">
+          <div class="kicker">Soporte técnico</div>
+          <h3 style="font-family:var(--sans);font-size:22px;font-weight:800;letter-spacing:-.04em;margin-bottom:10px">Informática y redes</h3>
+          <p style="color:var(--muted);font-size:15px">
+            Gracias a mi formación en Sistemas Microinformáticos y Redes, cubrir incidencias de
+            equipos, red y servidor, reduciendo la dependencia de servicios externos.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">04</span><h2>Proyectos</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal">Siete proyectos publicados y accesibles online. Cada tarjeta enlaza directamente con el trabajo real.</p>
+
+      <div class="filters reveal" role="group" aria-label="Filtrar proyectos">
+        <button class="filter active" data-filter="all">Todos (7)</button>
+        <button class="filter" data-filter="vercel">Vercel</button>
+        <button class="filter" data-filter="netlify">Netlify</button>
+        <button class="filter" data-filter="dominio">Dominio .es</button>
+        <button class="filter" data-filter="shopify">Shopify</button>
+      </div>
+
+      <div class="bento projects-grid" id="projectsGrid">
+
+        <a class="card project wide reveal" data-cat="vercel" href="https://las-manos-de-f-tima.vercel.app" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">01 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">VERCEL</div>
+          <h3>Las Manos de Fátima</h3>
+          <p>Sitio web online con diseño cuidado y adaptado a cualquier dispositivo.</p>
+          <div class="p-url">las-manos-de-f-tima.vercel.app</div>
+        </a>
+
+        <a class="card project reveal" data-cat="netlify" href="https://paguinawebale.netlify.app/dashboard" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">02 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">NETLIFY · DASHBOARD</div>
+          <h3>Panel de gestión</h3>
+          <p>Aplicación web con panel de control para visualizar y gestionar información de forma clara.</p>
+          <div class="p-url">paguinawebale.netlify.app/dashboard</div>
+        </a>
+
+        <a class="card project reveal" data-cat="netlify" href="https://oculto-burger-demo.netlify.app" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">03 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">NETLIFY · DEMO</div>
+          <h3>Oculto Burger</h3>
+          <p>Web demo para hamburguesería con una imagen visual atractiva y orientada al cliente.</p>
+          <div class="p-url">oculto-burger-demo.netlify.app</div>
+        </a>
+
+        <a class="card project reveal" data-cat="vercel" href="https://bodegon-oficial.vercel.app" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">04 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">VERCEL</div>
+          <h3>Bodegón Oficial</h3>
+          <p>Página oficial de negocio de restauración con presencia profesional en la red.</p>
+          <div class="p-url">bodegon-oficial.vercel.app</div>
+        </a>
+
+        <a class="card project reveal" data-cat="dominio" href="https://gasolinerasespaña.es" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">05 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">DOMINIO PROPIO · .ES</div>
+          <h3>Gasolineras España</h3>
+          <p>Portal con dominio propio dedicado a la información sobre gasolineras.</p>
+          <div class="p-url">gasolinerasespaña.es</div>
+        </a>
+
+        <a class="card project reveal" data-cat="dominio" href="https://canalestv.es" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">06 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">DOMINIO PROPIO · .ES</div>
+          <h3>Canales TV</h3>
+          <p>Portal con dominio propio para consultar y acceder a canales de televisión.</p>
+          <div class="p-url">canalestv.es</div>
+        </a>
+
+        <a class="card project reveal" data-cat="shopify" href="https://fittech-espana.myshopify.com" target="_blank" rel="noopener">
+          <div class="p-top"><span class="p-num">07 / 07</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">SHOPIFY · E-COMMERCE</div>
+          <h3>FitTech España</h3>
+          <p>Tienda online en Shopify con producto digital, ficha de producto y configuración de venta.</p>
+          <div class="p-url">fittech-espana.myshopify.com</div>
+        </a>
+
+        <a class="card project cta-card reveal" href="#contacto">
+          <div class="p-top"><span class="p-num">✦</span><span class="p-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+          <div class="p-tag">SIGUIENTE PASO</div>
+          <h3>¿Hablamos de tu proyecto?</h3>
+          <p>Cuéntame qué necesitas y veamos cómo puedo aportar.</p>
+          <div class="p-url">8alexsl@gmail.com</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">05</span><h2>Stack técnico</h2><span class="rule"></span></div>
+      <div class="bento stack-grid">
+
+        <div class="card stack-card reveal">
+          <div class="stack-icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+          <h3>Desarrollo web</h3>
+          <div class="stack-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Flask</span><span>Git</span></div>
+        </div>
+
+        <div class="card stack-card reveal">
+          <div class="stack-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+          <h3>Bases de datos</h3>
+          <div class="stack-tags"><span>Relacionales</span><span>Access</span></div>
+        </div>
+
+        <div class="card stack-card reveal">
+          <div class="stack-icon"><svg viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L21 2l1.5 3.5L18 13zM3 21l3-1M2 14l3 3"/></svg></div>
+          <h3>Diseño</h3>
+          <div class="stack-tags"><span>Photoshop</span><span>SketchUp</span></div>
+        </div>
+
+        <div class="card stack-card reveal">
+          <div class="stack-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="6" rx="1"/><rect x="14" y="4" width="8" height="6" rx="1"/><rect x="2" y="14" width="8" height="6" rx="1"/><rect x="14" y="14" width="8" height="6" rx="1"/><path d="M10 7h4M10 17h4"/></svg></div>
+          <h3>Redes y sistemas</h3>
+          <div class="stack-tags"><span>Fibra óptica</span><span>LAN</span><span>Routers</span><span>TCP/IP</span><span>Windows</span><span>Linux</span></div>
+        </div>
+
+        <div class="card stack-card reveal">
+          <div class="stack-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></div>
+          <h3>Ofimática</h3>
+          <div class="stack-tags"><span>Microsoft Office</span><span>Google Workspace</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN -->
+  <section id="formacion">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">06</span><h2>Formación</h2><span class="rule"></span></div>
+      <p class="sec-sub reveal">Orientada al sector tecnológico y digital: desarrollo de software y aplicaciones web, bases de datos, interfaces, despliegue en la nube y soporte de sistemas. Una base pensada para entornos donde la venta online y la informática interna son parte esencial del negocio.</p>
+      <div class="timeline">
+        <div class="tl reveal">
+          <span class="year">2025 — 2026</span>
+          <div class="title">Técnico Superior en Desarrollo de Aplicaciones Web<span>IES Francisco Romero Vargas</span></div>
+          <span class="tag">DAW</span>
+        </div>
+        <div class="tl reveal">
+          <span class="year">2024</span>
+          <div class="title">Técnico en Sistemas Microinformáticos y Redes<span>Colegio La Salle Sagrado Corazón de Jesús</span></div>
+          <span class="tag">Titulación</span>
+        </div>
+        <div class="tl reveal">
+          <span class="year">2024</span>
+          <div class="title">Socorrismo acuático y primeros auxilios<span>Titulación oficial</span></div>
+          <span class="tag">Oficial</span>
+        </div>
+        <div class="tl reveal">
+          <span class="year">2022</span>
+          <div class="title">Educación Secundaria Obligatoria<span>La Salle Buen Pastor</span></div>
+          <span class="tag">ESO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="idx">07</span><h2>Contacto</h2><span class="rule"></span></div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <h3>¿Hablamos<em>?</em></h3>
+          <p class="contact-lead">
+            Si buscáis un perfil técnico versátil para vuestra empresa de ambientadores —desarrollo
+            web, tienda online, catálogo, paneles de gestión y soporte de sistemas— me encantaría
+            conversar con vosotros.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:8alexsl@gmail.com" class="btn light">Escribir email <span class="ar">↗</span></a>
+            <a href="Portfolio_Alejandro_Sibaja_2026.pdf" download class="btn outline">Descargar portfolio PDF ↓</a>
+          </div>
+        </div>
+        <div class="contact-data reveal">
+          <div><div class="k">Email</div><div class="v"><a href="mailto:8alexsl@gmail.com">8alexsl@gmail.com</a></div></div>
+          <div><div class="k">Teléfono</div><div class="v"><a href="tel:+34644907090">644 90 70 90</a></div></div>
+          <div><div class="k">Ubicación</div><div class="v">Jerez de la Frontera, Cádiz</div></div>
+          <div><div class="k">Disponibilidad</div><div class="v">Incorporación inmediata</div></div>
+        </div>
+      </div>
+      <footer>
+        <span class="fbrand">Alejandro Sibaja Labrador</span>
+        <span>Candidatura · Fabricación y venta de ambientadores · 2026</span>
+        <span>Diseñado y desarrollado con detalle</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Progreso y nav
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 30);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal escalonado
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          setTimeout(() => e.target.classList.add('in'), Math.min(i++ * 55, 300));
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .1, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  // Contadores
+  const counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window){
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting){
+          const el = e.target, target = +el.dataset.count;
+          let n = 0;
+          const step = () => {
+            n++; el.textContent = n;
+            if (n < target) requestAnimationFrame(step);
+          };
+          step(); io2.unobserve(el);
+        }
+      });
+    }, { threshold: .6 });
+    counters.forEach(el => io2.observe(el));
+  } else {
+    counters.forEach(el => el.textContent = el.dataset.count);
+  }
+
+  // Filtros de proyectos
+  const filters = document.querySelectorAll('.filter');
+  const projects = document.querySelectorAll('.project[data-cat]');
+  filters.forEach(btn => btn.addEventListener('click', () => {
+    filters.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.dataset.filter;
+    projects.forEach(p => {
+      p.classList.toggle('hidden', cat !== 'all' && p.dataset.cat !== cat);
+    });
+  }));
+
+  // Luz que sigue al cursor en la tarjeta del hero
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const card = document.querySelector('.hero-card');
+    if (card) card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  }
+</script>
+</body>
+</html>

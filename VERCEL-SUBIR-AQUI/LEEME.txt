@@ -1,0 +1,36 @@
+SUBIR ESTA CARPETA A VERCEL — SIN FALLOS
+=========================================
+
+Carpeta: C:\Users\8alex\VERCEL-SUBIR-AQUI
+
+Dentro, en la raíz (NO dentro de otra carpeta), están:
+  1. index.html  <- la web
+  2. Portfolio_Alejandro_Sibaja_2026.pdf <- el PDF que descarga la web
+  3. LEEME.txt   <- estas instrucciones (Vercel lo ignora)
+
+NO hay vercel.json, NO hay subcarpetas, NO hay configuración que pueda confundir a Vercel.
+
+PASOS EXACTOS
+-------------
+1. Entra en https://vercel.com/ con tu cuenta (alex20170).
+2. Si ya creaste el proyecto que salió en la captura, BÓRRALO primero:
+   Dashboard > tu proyecto > Settings > Delete Project.
+   (Así evitamos que quede apuntando a la carpeta equivocada.)
+3. Dashboard > Add New... > Project.
+4. Arrastra LA CARPETA "VERCEL-SUBIR-AQUI" al recuadro (no arrastres los archivos
+   sueltos y no arrastres C:\Users\8alex).
+5. Vercel debe mostrar: Framework = "Other" / "Static", Root Directory = "." o vacío,
+   Output Directory vacío, Build Command vacío. NO cambies nada.
+6. Deploy.
+7. Cuando salga "Deployed to Production", pulsa el botón "VISIT" (o copia la URL
+   azul tipo https://vercel-s-subir-aqui-xxxx.vercel.app).
+   IMPORTANTE: la URL válida termina en .vercel.app. NO abras la URL del dashboard
+   (vercel.com/.../projects/...), esa es la del panel y da 404.
+
+SI SIGUE SIN APARECER
+---------------------
+- En el proyecto: Settings > General > Root Directory debe estar vacío o ".".
+- Deployments > último deployment > Domain: copia esa URL exacta.
+- Espera 10 segundos y recarga con Ctrl+F5.
+
+Cuando tengas la URL, pégamela aquí y la compruebo yo mismo.
